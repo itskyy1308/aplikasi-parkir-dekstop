@@ -3,7 +3,7 @@ package model;
 public class User {
     private String username;
     private String password;
-    private String role; // "Admin" atau "Petugas"
+    private String role;
 
     public User(String username, String password, String role) {
         this.username = username;
