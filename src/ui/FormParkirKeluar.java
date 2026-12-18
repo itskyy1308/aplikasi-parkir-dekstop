@@ -84,7 +84,6 @@ public class FormParkirKeluar extends JFrame {
             return;
         }
 
-        // 2. Ambil Data & 3. Data Tiket
         tiketAktif = null;
         for (TiketParkir t : daftarTiket) {
             if (t.getIdTiket().equalsIgnoreCase(idTiket) && t.isAktif()) {
@@ -101,7 +100,6 @@ public class FormParkirKeluar extends JFrame {
             return;
         }
 
-        // 4. Hitung Biaya
         pembayaranAktif = new Pembayaran(tiketAktif);
         double biaya = pembayaranAktif.hitungBiaya();
 
@@ -125,7 +123,6 @@ public class FormParkirKeluar extends JFrame {
             return;
         }
 
-        // 5. Bayar
         String idTransaksi = "TRX-" + String.format("%03d", daftarTransaksi.size() + 1);
         Transaksi transaksi = pembayaranAktif.bayar(idTransaksi, uangBayar);
 
@@ -134,7 +131,6 @@ public class FormParkirKeluar extends JFrame {
             return;
         }
 
-        // 6. Konfirmasi & 7. Transaksi Selesai
         daftarTransaksi.add(transaksi);
         if (onUpdateCallback != null) {
             onUpdateCallback.run();
