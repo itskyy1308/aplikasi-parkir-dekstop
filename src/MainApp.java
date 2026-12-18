@@ -52,12 +52,10 @@ public class MainApp extends JFrame {
     private void initComponents() {
         setLayout(new BorderLayout(10, 10));
 
-        // Header Atas menggunakan BorderLayout agar tidak kepotong
         JPanel topPanel = new JPanel(new BorderLayout());
         topPanel.setBackground(new Color(33, 37, 41));
         topPanel.setBorder(BorderFactory.createEmptyBorder(10, 12, 10, 12));
 
-        // Panel Kiri: Tombol Aksi
         JPanel leftButtons = new JPanel(new FlowLayout(FlowLayout.LEFT, 8, 0));
         leftButtons.setOpaque(false);
 
@@ -80,7 +78,6 @@ public class MainApp extends JFrame {
             leftButtons.add(btnLaporan);
         }
 
-        // Panel Kanan: Total Pendapatan + Tombol Logout
         JPanel rightButtons = new JPanel(new FlowLayout(FlowLayout.RIGHT, 12, 0));
         rightButtons.setOpaque(false);
 
@@ -103,7 +100,6 @@ public class MainApp extends JFrame {
 
         add(topPanel, BorderLayout.NORTH);
 
-        // Panel Tengah: 2 Tabel Berdampingan
         JPanel centerPanel = new JPanel(new GridLayout(1, 2, 12, 0));
         centerPanel.setBorder(BorderFactory.createEmptyBorder(0, 12, 12, 12));
 
@@ -132,7 +128,6 @@ public class MainApp extends JFrame {
 
         add(centerPanel, BorderLayout.CENTER);
 
-        // Event Listeners
         btnMasuk.addActionListener(e -> new FormParkirMasuk(daftarSlot, daftarTiket, this::refreshDataTabel).setVisible(true));
         btnKeluar.addActionListener(e -> new FormParkirKeluar(daftarTiket, daftarTransaksi, this::refreshDataTabel).setVisible(true));
         btnLaporan.addActionListener(e -> tampilkanLaporan());
