@@ -70,17 +70,14 @@ public class FormParkirMasuk extends JFrame {
             return;
         }
 
-        // 3. Cek Slot & 4. Tersedia
         SlotParkir slotTersedia = cekSlotTersedia(jenis);
         if (slotTersedia == null) {
             JOptionPane.showMessageDialog(this, "Slot parkir untuk " + jenis + " sudah penuh!", "Penuh", JOptionPane.ERROR_MESSAGE);
             return;
         }
 
-        // 5. Buat Objek Kendaraan
         Kendaraan kendaraan = new Kendaraan(plat, jenis);
 
-        // 6. Buat Tiket
         String idTiket = "T-" + String.format("%03d", daftarTiket.size() + 1);
         TiketParkir tiket = kendaraan.buatTiket(idTiket, slotTersedia);
         daftarTiket.add(tiket);
@@ -89,7 +86,6 @@ public class FormParkirMasuk extends JFrame {
             onUpdateCallback.run();
         }
 
-        // 7. Tampilkan Tiket via Pop-up
         JOptionPane.showMessageDialog(this, tiket.tampilkanTiket(), "Tiket Parkir Berhasil Dibuat", JOptionPane.INFORMATION_MESSAGE);
         txtPlat.setText("");
         dispose();
