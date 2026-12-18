@@ -50,7 +50,7 @@ public class FormLogin extends JFrame {
         add(panel);
 
         btnLogin.addActionListener(e -> prosesLogin());
-        getRootPane().setDefaultButton(btnLogin); // Bisa tekan Enter untuk login
+        getRootPane().setDefaultButton(btnLogin);
     }
 
     private void prosesLogin() {
