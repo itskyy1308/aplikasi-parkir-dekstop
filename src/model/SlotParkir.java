@@ -2,7 +2,7 @@ package model;
 
 public class SlotParkir {
     private String kodeSlot;
-    private String kategori; // "Motor" atau "Mobil"
+    private String kategori;
     private boolean tersedia;
 
     public SlotParkir(String kodeSlot, String kategori) {
